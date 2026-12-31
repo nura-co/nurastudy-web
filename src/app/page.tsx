@@ -179,7 +179,7 @@ const DownloadSection = () => {
         {/* Left: App Icon */}
         <div className="md:w-1/2 flex justify-center items-center p-10">
           <Image
-            src="/nurastudy.png"
+            src="/logo.svg"
             alt="NuraStudy App Icon"
             width={180}
             height={180}
@@ -189,35 +189,21 @@ const DownloadSection = () => {
 
         <div className="md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left p-10">
           <h2 className="text-4xl md:text-6xl font-bold mb-5">
-            Join the Beta Test
+            Download the app
           </h2>
 
           <p className="text-xl md:text-2xl mb-8 leading-relaxed max-w-md">
-            Become a beta tester! First, join our tester group, then download
-            the app from Google Play. Your feedback will help shape NuraStudy.
+            Download the app! follow the link or search NuraStudy app from
+            Google Play. Your feedback will help shape our app.
           </p>
 
-          {/* JOIN GROUP BUTTON */}
           <a
-            href="https://groups.google.com/g/nurastudy-testers"
-            target="_blank"
-            className="mb-4 inline-block px-6 py-3 bg-black text-white rounded-lg text-lg md:text-xl hover:bg-gray-800 transition hover"
-          >
-            👉 Join Tester Group
-          </a>
-
-          {/* DOWNLOAD LINK */}
-          <a
-            href="https://play.google.com/apps/testing/com.nura.nurastudy"
+            href="https://play.google.com/store/apps/details?id=com.nura.nurastudy"
             target="_blank"
             className="inline-block px-6 py-3 bg-white text-black rounded-lg text-lg md:text-xl hover:bg-gray-200 transition hover"
           >
             📥 Download from Google Play
           </a>
-
-          <p className="text-sm opacity-60 mt-4">
-            (Step 1: Join group · Step 2: Download app)
-          </p>
         </div>
       </div>
     </section>
