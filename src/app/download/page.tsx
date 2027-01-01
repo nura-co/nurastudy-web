@@ -56,10 +56,10 @@ export default async function DownloadPage() {
             <span>v{release.version}</span>
           </div>
 
-          <h1 className="mt-7 text-5xl font-bold leading-[1.05] tracking-tight md:text-8xl">
+          <h1 className="mt-7 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-8xl">
             Download the app
           </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed md:text-3xl">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl md:text-3xl">
             Studies, done right — on your desktop and in your pocket. Pick your
             platform below.
           </p>
@@ -99,9 +99,9 @@ export default async function DownloadPage() {
             Android
           </h2>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-8 rounded-xl border border-black/15 bg-white/80 p-8 shadow-xl md:flex-row md:items-center md:p-12">
-            <div className="flex items-center gap-6">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-[#1c1c1c] text-4xl text-white">
+          <div className="mt-10 flex flex-col items-start justify-between gap-8 rounded-xl border border-black/15 bg-white/80 p-6 shadow-xl sm:p-8 md:flex-row md:items-center md:p-12">
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#1c1c1c] text-3xl text-white sm:h-20 sm:w-20 sm:text-4xl">
                 ◈
               </div>
               <div>
@@ -119,7 +119,7 @@ export default async function DownloadPage() {
               href="https://play.google.com/store/apps/details?id=com.nura.nurastudy"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#1c1c1c] px-7 py-4 text-lg font-bold text-[#f4f4f4] transition hover:bg-black"
+              className="hover inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1c1c1c] px-7 py-4 text-base font-bold text-[#f4f4f4] transition hover:bg-black sm:w-auto sm:text-lg"
             >
               <span>↓</span> Get it on Google Play
             </a>

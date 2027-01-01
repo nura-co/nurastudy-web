@@ -44,7 +44,7 @@ function PlatformCard({
 
   return (
     <div
-      className={`relative flex flex-col justify-between rounded-xl border p-7 md:p-9 transition ${
+      className={`relative flex min-w-0 flex-col justify-between rounded-xl border p-5 sm:p-7 md:p-9 transition ${
         recommended
           ? "border-white/40 bg-[#f4f4f4] text-[#1c1c1c]"
           : "border-white/15 bg-white/[0.04] text-[#f4f4f4]"
@@ -74,7 +74,7 @@ function PlatformCard({
           </span>
         </div>
 
-        <h3 className="mt-7 text-3xl font-bold tracking-tight md:text-4xl">
+        <h3 className="mt-6 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
           {title}
         </h3>
         <p
@@ -152,7 +152,7 @@ export default function PlatformCards({ assets, version }: Props) {
   const windowsSig = findAsset(assets, (name) => name.endsWith("-setup.exe.sig"));
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       <PlatformCard
         title="Linux"
         subtitle={`NuraStudy ${version} · x86_64 AppImage`}
