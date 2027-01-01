@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import ScrollObserver, { ScrollContext } from "./_components/scrollObserver";
-import { useContext, useEffect, useRef } from "react";
+import CursorTrail from "./_components/cursorTrail";
+import { useContext, useRef } from "react";
 import Link from "next/link";
 
 export default function Home() {
@@ -193,17 +194,26 @@ const DownloadSection = () => {
           </h2>
 
           <p className="text-xl md:text-2xl mb-8 leading-relaxed max-w-md">
-            Download the app! follow the link or search NuraStudy app from
-            Google Play. Your feedback will help shape our app.
+            Available for Linux, Windows, and Android. Follow the link to pick
+            your platform. Your feedback will help shape our app.
           </p>
 
-          <a
-            href="https://play.google.com/store/apps/details?id=com.nura.nurastudy"
-            target="_blank"
-            className="inline-block px-6 py-3 bg-white text-black rounded-lg text-lg md:text-xl hover:bg-gray-200 transition hover"
-          >
-            📥 Download from Google Play
-          </a>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/download"
+              className="inline-block px-6 py-3 bg-white text-black rounded-lg text-lg md:text-xl hover:bg-gray-200 transition hover"
+            >
+              ↓ Download NuraStudy
+            </Link>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.nura.nurastudy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover inline-block px-6 py-3 border border-white/40 text-white rounded-lg text-lg md:text-xl hover:bg-white/10 transition"
+            >
+              Google Play
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -225,56 +235,3 @@ const Footer = () => {
   );
 };
 
-function CursorTrail() {
-  useEffect(() => {
-    const dot = document.querySelector(".cursor-dot") as HTMLElement;
-    const outline = document.querySelector(".cursor-outline") as HTMLElement;
-    const hoverables = document.querySelectorAll(".hover");
-
-    const moveCursor = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-
-      if (dot) {
-        dot.style.top = `${clientY}px`;
-        dot.style.left = `${clientX}px`;
-      }
-      if (outline) {
-        outline.animate(
-          {
-            left: `${clientX}px`,
-            top: `${clientY}px`,
-          },
-          { duration: 500, fill: "forwards" },
-        );
-      }
-    };
-
-    const onMouseHover = () => {
-      outline.style.height = "50px";
-      outline.style.width = "50px";
-    };
-
-    const onMouseHoverOut = () => {
-      outline.style.height = "30px";
-      outline.style.width = "30px";
-    };
-
-    for (let i = 0; i < hoverables.length; i++) {
-      hoverables[i].addEventListener("mouseenter", onMouseHover);
-      hoverables[i].addEventListener("mouseleave", onMouseHoverOut);
-    }
-
-    document.addEventListener("mousemove", moveCursor);
-
-    return () => {
-      document.removeEventListener("mousemove", moveCursor);
-    };
-  });
-
-  return (
-    <>
-      <div className="cursor-dot " />
-      <div className="cursor-outline transition-all" />
-    </>
-  );
-}
